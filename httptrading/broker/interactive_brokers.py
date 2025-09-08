@@ -107,7 +107,7 @@ class InteractiveBrokers(SecuritiesBroker):
             ib_socket = self._client
             if ib_socket:
                 try:
-                    ib_dt = await ib_socket.reqCurrentTimeAsync()
+                    ib_dt = await asyncio.wait_for(ib_socket.reqCurrentTimeAsync(), 2)
                     now = TimeTools.utc_now()
                     if TimeTools.timedelta(ib_dt, seconds=self.timeout) <= now:
                         raise TimeoutError

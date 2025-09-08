@@ -124,13 +124,13 @@ class LongBridge(SecuritiesBroker):
         # https://open.longportapp.com/zh-CN/docs/trade/trade-definition#orderstatus
         from longport.openapi import OrderStatus, PushOrderChanged, OrderDetail
 
-        canceled_endings = {OrderStatus.Canceled, }
-        bad_endings = {
+        canceled_endings = [OrderStatus.Canceled, ]
+        bad_endings = [
             OrderStatus.Rejected,
             OrderStatus.Expired,
             OrderStatus.PartialWithdrawal,
-        }
-        pending_cancel_sets = {OrderStatus.PendingCancel, }
+        ]
+        pending_cancel_sets = [OrderStatus.PendingCancel, ]
 
         if isinstance(lp_order, PushOrderChanged):
             status = lp_order.status
@@ -146,7 +146,7 @@ class LongBridge(SecuritiesBroker):
         return reason, is_canceled, is_pending_cancel
 
     def _when_create_client(self):
-        from longport.openapi import PushOrderChanged, TopicType, OrderStatus
+        from longport.openapi import PushOrderChanged, TopicType
 
         def _on_order_changed(event: PushOrderChanged):
             reason, is_canceled, is_pending_cancel = self._order_status(event)
