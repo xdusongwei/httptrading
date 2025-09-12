@@ -1,6 +1,6 @@
 """
-接入富途证券的API文档
-https://openapi.futunn.com/futu-api-doc/
+接入moomoo的API文档
+https://openapi.moomoo.com/moomoo-api-doc/
 """
 from datetime import datetime
 from httptrading.broker.base import *
