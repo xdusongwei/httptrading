@@ -274,7 +274,7 @@ class Tiger(SecuritiesBroker):
             order_type: OrderType,
             time_in_force: TimeInForce,
             lifecycle: Lifecycle,
-            direction: str,
+            side: str,
             qty: int,
             price: float = None,
             full_args: dict = None,
@@ -294,13 +294,13 @@ class Tiger(SecuritiesBroker):
         tiger_contract = stock_contract(symbol=symbol, currency=currency)
 
         def _map_trade_side():
-            match direction:
+            match side:
                 case 'BUY':
-                    return direction
+                    return side
                 case 'SELL':
-                    return direction
+                    return side
                 case _:
-                    raise Exception(f'不支持的买卖方向: {direction}')
+                    raise Exception(f'不支持的买卖方向: {side}')
 
         def _map_time_in_force():
             match time_in_force:
@@ -340,7 +340,7 @@ class Tiger(SecuritiesBroker):
                 case _:
                     raise Exception(f'不支持的订单类型: {order_type}')
         tiger_order = _map_order()
-        tiger_order.time_in_force = time_in_force=_map_time_in_force()
+        tiger_order.time_in_force = _map_time_in_force()
         tiger_order.outside_rth = _map_lifecycle()
         with self._order_bucket:
             client.place_order(tiger_order)
@@ -354,7 +354,7 @@ class Tiger(SecuritiesBroker):
             order_type: OrderType,
             time_in_force: TimeInForce,
             lifecycle: Lifecycle,
-            direction: str,
+            side: str,
             qty: int,
             price: float = None,
             full_args: dict = None,
@@ -365,7 +365,7 @@ class Tiger(SecuritiesBroker):
             order_type=order_type,
             time_in_force=time_in_force,
             lifecycle=lifecycle,
-            direction=direction,
+            side=side,
             qty=qty,
             price=price,
             full_args=full_args,

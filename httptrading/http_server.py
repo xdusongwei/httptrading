@@ -72,7 +72,7 @@ class PlaceOrderView(HttpTradingView):
         order_type = OrderType[body_d.get('orderType', '')]
         time_in_force = TimeInForce[body_d.get('timeInForce', '')]
         lifecycle = Lifecycle[body_d.get('lifecycle', '')]
-        direction = body_d.get('direction', '')
+        side = body_d.get('side', '')
         if price:
             price = float(price)
         order_id: str = await broker.place_order(
@@ -80,7 +80,7 @@ class PlaceOrderView(HttpTradingView):
             order_type=order_type,
             time_in_force=time_in_force,
             lifecycle=lifecycle,
-            direction=direction,
+            side=side,
             qty=qty,
             price=price,
             json=body_d,

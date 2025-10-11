@@ -325,7 +325,7 @@ POST /httptrading/api/{instanceId}/order/place
 | orderType   | 订单类型     | Limit: 限价单<br>Market: 市价单                        |
 | timeInForce | 订单的有效期   | DAY: 日内<br>GTC: 撤销前有效                            |
 | lifecycle   | 订单交易时段   | RTH: 正常交易时段<br>ETH: 正常交易时段+盘前盘后<br>OVERNIGHT: 夜盘 |
-| direction   | 买卖方向     | BUY, SELL                                        |
+| side        | 买卖方向     | BUY, SELL                                        |
 
 例如 Body 可以是这样:
 ```json lines
@@ -338,7 +338,7 @@ POST /httptrading/api/{instanceId}/order/place
 	"orderType": "Limit",
 	"timeInForce": "DAY",
 	"lifecycle": "ETH",
-	"direction": "BUY"
+	"side": "BUY"
 }
 ```
 
@@ -361,7 +361,7 @@ POST /httptrading/api/{instanceId}/order/place
 		"orderType": "Limit",
 		"timeInForce": "DAY",
 		"lifecycle": "ETH",
-		"direction": "BUY"
+		"side": "BUY"
 	}
 }
 ```

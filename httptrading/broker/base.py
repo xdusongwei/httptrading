@@ -45,19 +45,25 @@ class BaseBroker(ABC):
     def dump_order(self, order: Order):
         if not isinstance(order, Order):
             return
-        folder = HtGlobalConfig.STREAM_DUMP_FOLDER
-        if not folder:
-            return
-        if not os.path.isdir(folder):
-            return
-        json_str = json.dumps(
-            order,
-            indent=2,
-            default=HtGlobalConfig.JSON_DEFAULT.json_default,
-        )
-        filename = f'{self.instance_id}-{order.order_id}.json'
-        full_path = os.path.join(folder, filename)
-        LocateTools.write_file(full_path, json_str)
+        try:
+            loop = asyncio.get_running_loop()
+            loop.call_soon_threadsafe(
+                lambda : loop.create_task(self.order_updated(order=order))
+            )
+        finally:
+            folder = HtGlobalConfig.STREAM_DUMP_FOLDER
+            if not folder:
+                return
+            if not os.path.isdir(folder):
+                return
+            json_str = json.dumps(
+                order,
+                indent=2,
+                default=HtGlobalConfig.JSON_DEFAULT.json_default,
+            )
+            filename = f'{self.instance_id}-{order.order_id}.json'
+            full_path = os.path.join(folder, filename)
+            LocateTools.write_file(full_path, json_str)
 
     async def call_sync(self, f: Callable[[], Any]):
         try:
@@ -73,13 +79,16 @@ class BaseBroker(ABC):
         except Exception as ex:
             raise BrokerError(self, ex)
 
+    async def order_updated(self, order: Order):
+        pass
+
     async def place_order(
             self,
             contract: Contract,
             order_type: OrderType,
             time_in_force: TimeInForce,
             lifecycle: Lifecycle,
-            direction: str,
+            side: str,
             qty: int,
             price: float = None,
             full_args: dict = None,

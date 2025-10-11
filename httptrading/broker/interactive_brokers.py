@@ -198,7 +198,7 @@ class InteractiveBrokers(SecuritiesBroker):
             order_type: OrderType,
             time_in_force: TimeInForce,
             lifecycle: Lifecycle,
-            direction: str,
+            side: str,
             qty: int,
             price: float = None,
             full_args: dict = None,
@@ -231,13 +231,13 @@ class InteractiveBrokers(SecuritiesBroker):
                 match order_type:
                     case OrderType.Limit:
                         return ib_insync.LimitOrder(
-                            action=direction,
+                            action=side,
                             totalQuantity=qty,
                             lmtPrice=price,
                         )
                     case OrderType.Market:
                         return ib_insync.MarketOrder(
-                            action=direction,
+                            action=side,
                             totalQuantity=qty,
                         )
                     case _:
@@ -268,7 +268,7 @@ class InteractiveBrokers(SecuritiesBroker):
             order_type: OrderType,
             time_in_force: TimeInForce,
             lifecycle: Lifecycle,
-            direction: str,
+            side: str,
             qty: int,
             price: float = None,
             full_args: dict = None,
@@ -279,7 +279,7 @@ class InteractiveBrokers(SecuritiesBroker):
             order_type=order_type,
             time_in_force=time_in_force,
             lifecycle=lifecycle,
-            direction=direction,
+            side=side,
             qty=qty,
             price=price,
             full_args=full_args,

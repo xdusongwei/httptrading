@@ -317,7 +317,7 @@ class Futu(SecuritiesBroker):
             order_type: OrderType,
             time_in_force: TimeInForce,
             lifecycle: Lifecycle,
-            direction: str,
+            side: str,
             qty: int,
             price: float = None,
             full_args: dict = None,
@@ -333,13 +333,13 @@ class Futu(SecuritiesBroker):
         assert price > 0
 
         def _map_trade_side():
-            match direction:
+            match side:
                 case 'BUY':
                     return TrdSide.BUY
                 case 'SELL':
                     return TrdSide.SELL
                 case _:
-                    raise Exception(f'不支持的买卖方向: {direction}')
+                    raise Exception(f'不支持的买卖方向: {side}')
 
         def _map_order_type():
             match order_type:
@@ -396,7 +396,7 @@ class Futu(SecuritiesBroker):
             order_type: OrderType,
             time_in_force: TimeInForce,
             lifecycle: Lifecycle,
-            direction: str,
+            side: str,
             qty: int,
             price: float = None,
             full_args: dict = None,
@@ -407,7 +407,7 @@ class Futu(SecuritiesBroker):
             order_type=order_type,
             time_in_force=time_in_force,
             lifecycle=lifecycle,
-            direction=direction,
+            side=side,
             qty=qty,
             price=price,
             full_args=full_args,
