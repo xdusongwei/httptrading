@@ -106,7 +106,7 @@ class LongBridge(SecuritiesBroker):
         assert app_key
         assert app_secret
         self._token_keeper = self._token_keeper or TokenKeeper(self._token_file)
-        config = Config(
+        config = Config.from_apikey(
             app_key=app_key,
             app_secret=app_secret,
             access_token=self._token_keeper.token,
