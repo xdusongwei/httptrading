@@ -330,7 +330,7 @@ class Futu(SecuritiesBroker):
             raise Exception(f'交易时段不支持市价单')
         code = self.contract_to_code(contract)
         assert qty > 0
-        assert price > 0
+        assert price is None or price > 0
 
         def _map_trade_side():
             match side:
