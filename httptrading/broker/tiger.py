@@ -289,6 +289,7 @@ class Tiger(SecuritiesBroker):
         from tigeropen.common.util.contract_utils import stock_contract
         from tigeropen.tiger_open_config import TigerOpenClientConfig
         from tigeropen.common.util.order_utils import market_order, limit_order
+        from tigeropen.common.consts import TradingSessionType
         cfg: TigerOpenClientConfig = self._config
         client = self._trade_client
         tiger_contract = stock_contract(symbol=symbol, currency=currency)
@@ -314,9 +315,11 @@ class Tiger(SecuritiesBroker):
         def _map_lifecycle():
             match lifecycle:
                 case Lifecycle.RTH:
-                    return False
+                    return TradingSessionType.RTH
                 case Lifecycle.ETH:
-                    return True
+                    return TradingSessionType.PRE_RTH_POST
+                case Lifecycle.OVERNIGHT:
+                    return TradingSessionType.OVERNIGHT
                 case _:
                     raise Exception(f'不支持的交易时段: {lifecycle}')
 
@@ -341,7 +344,7 @@ class Tiger(SecuritiesBroker):
                     raise Exception(f'不支持的订单类型: {order_type}')
         tiger_order = _map_order()
         tiger_order.time_in_force = _map_time_in_force()
-        tiger_order.outside_rth = _map_lifecycle()
+        tiger_order.trading_session_type = _map_lifecycle()
         with self._order_bucket:
             client.place_order(tiger_order)
         order_id = str(tiger_order.id)
